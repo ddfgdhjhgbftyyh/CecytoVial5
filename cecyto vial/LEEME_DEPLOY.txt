@@ -1,0 +1,20 @@
+CECYTO VIAL - DESPLIEGUE
+
+IMPORTANTE:
+GitHub Pages NO puede ejecutar Flask/Python. El repositorio de GitHub guarda el codigo, pero la aplicacion debe ejecutarse en un servicio que soporte Python, por ejemplo Render.
+
+Esta carpeta incluye render.yaml y Procfile para desplegar en Render.
+
+PASOS:
+1. Sube el contenido de esta carpeta a tu repositorio de GitHub (incluye app.py, index.html, style.css, script.js, requirements.txt, render.yaml y las imagenes/audio).
+2. Entra a https://render.com/ e inicia sesion con GitHub.
+3. Selecciona New + > Blueprint.
+4. Elige el repositorio de CECYTO Vial.
+5. Render detectara render.yaml. Confirma la creacion del servicio.
+6. Cuando termine el despliegue, abre la URL *.onrender.com que Render te asigne.
+
+NOTAS IMPORTANTES:
+- No abras el proyecto desde la URL github.io esperando que funcione: esa URL no ejecuta Flask.
+- La configuracion usa un disco persistente para SQLite. El disco configurado requiere un plan de Render que lo admita y puede generar un costo.
+- Antes de publicar, cambia la contraseña inicial del administrador. El codigo crea inicialmente admin@cecytovial.mx con contraseña Admin12345. No conserves esa contraseña en produccion.
+- Conserva el archivo accidentes.db si necesitas los registros que ya contiene. En un primer despliegue, el disco persistente comienza vacio y la aplicacion crea el esquema y los datos iniciales.
